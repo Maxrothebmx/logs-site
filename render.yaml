@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: logs-site
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /healthz
+    envVars:
+      - key: RESEND_API_KEY
+        sync: false
+      - key: ORDER_EMAIL_TO
+        sync: false
+      - key: ORDER_EMAIL_FROM
+        value: Logs Orders <onboarding@resend.dev>

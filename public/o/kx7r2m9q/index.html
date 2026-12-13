@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Logs order form</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="claude:search" content="A one-page storefront website for Logs, a maker of custom 3D-printed per-round ammunition organizers sized to hard cases. Visitors read how buying in person at a partner lumber store works and see the two products and supported calibers; buyers reach a hidden order form from a shop QR code to upload a receipt photo and give caliber and shipping address. Dark charcoal and brass design with real photos of the insert holding rifle rounds inside an open case, like a small product landing page.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--char:#1e1f1c;--brass:#c08a3e;--olive:#4a5236;--orange:#e2622b;
+--bg:light-dark(#efe9dc,#161714);--ink:light-dark(#1e1f1c,#efe9dc);--quiet:light-dark(#5b5a52,#b3ad9f);
+--card:light-dark(#fbf8f1,#22231f);--line:light-dark(#d6ccb6,#3a3b35);--field:light-dark(#fff,#1b1c19)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Oswald,Impact,sans-serif;font-weight:700;line-height:1.05;margin:0 0 .4em}
+h1{font-size:clamp(38px,6vw,56px);text-transform:uppercase}
+h2{font-size:clamp(30px,4vw,44px);text-transform:uppercase}
+h3{font-size:22px;font-weight:500}
+p{margin:0 0 1em;max-width:62ch}
+a{color:inherit}
+.band{padding-block:clamp(36px,5vw,72px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+nav{position:sticky;top:0;z-index:5;background:var(--char);color:#efe9dc;padding:10px max(5vw,16px);display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+nav .logo{display:flex;align-items:center;gap:6px;font:700 26px Oswald,sans-serif;text-decoration:none;letter-spacing:.02em}
+nav .links{display:flex;gap:18px;margin-left:auto;flex-wrap:wrap}
+nav .links a{text-decoration:none;color:#d9d1bf;font-size:15px}
+nav .links a:hover{color:var(--brass)}
+nav .cta{background:var(--brass);color:var(--char);padding:8px 16px;border-radius:6px;font-weight:600}
+.hero{background:var(--char);color:#efe9dc;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(24px,4vw,56px);align-items:center}
+.hero p{color:#cfc7b4;font-size:18px}
+.hero .btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:8px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border-radius:8px;font:600 16px Inter,sans-serif;text-decoration:none;border:2px solid var(--brass);cursor:pointer}
+.btn.solid{background:var(--brass);color:var(--char)}
+.btn.ghost{background:transparent;color:#efe9dc}
+.btn:focus-visible,input:focus-visible,select:focus-visible,button:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+.heroimg{margin:0}.heroimg img{width:100%;height:auto;display:block;border-radius:14px;max-height:620px;object-fit:cover}figcaption{font-size:13px;color:#9c968a;margin-top:8px}
+.gallery{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:20px;margin-top:20px;align-items:start}.gallery img{width:100%;height:auto;display:block;border-radius:12px}
+.colors{display:flex;gap:16px;flex-wrap:wrap;margin-top:16px}.sw{display:flex;align-items:center;gap:10px;font-weight:600}.sw i{width:32px;height:32px;border-radius:8px;border:1px solid var(--line)}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:24px}
+.step{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:22px}
+.step b{display:inline-grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--olive);color:#efe9dc;font:700 18px Oswald,sans-serif;margin-bottom:12px}
+.step p{margin:0;color:var(--quiet)}
+.products{background:var(--olive);color:#efe9dc}
+.prodgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:20px}
+.prod{background:#3d4430;border-radius:12px;padding:24px;display:flex;flex-direction:column;gap:6px}
+.prod .price{font:700 34px Oswald,sans-serif;color:var(--brass)}
+.prod ul{margin:8px 0 0;padding-left:20px;color:#dcd6c6}
+.cals{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:20px}
+.cal{border-top:4px solid var(--brass);background:var(--card);border-radius:0 0 10px 10px;padding:16px}
+.cal h3{margin-bottom:6px}
+.cal p{margin:0;color:var(--quiet);font-size:15px}
+.cal svg{display:block;margin-bottom:8px}
+.orderband{background:var(--card);border-block:1px solid var(--line)}
+.ordergrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:clamp(20px,4vw,48px)}
+form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 16px}
+.full{grid-column:1/-1}
+label{display:block;font-weight:600;font-size:15px;margin-bottom:4px}
+label small{font-weight:400;color:var(--quiet)}
+input,select{width:100%;min-height:46px;font:16px Inter,sans-serif;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--field);color:var(--ink)}
+.hint{font-size:13px;color:var(--quiet);margin-top:4px}
+.err{font-size:14px;color:var(--orange);margin-top:4px;min-height:0}
+.tag{display:inline-block;background:var(--brass);color:var(--char);font-weight:600;font-size:14px;padding:3px 10px;border-radius:20px;margin-top:6px}
+fieldset{border:0;padding:0;margin:0;display:contents}
+.hidden{display:none}
+.done{background:var(--olive);color:#efe9dc;border-radius:12px;padding:24px}
+.done dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 16px;margin:12px 0}
+.done dt{color:#cfc7b4}.done dd{margin:0;font-weight:600}
+.faq details{border-bottom:1px solid var(--line);padding:14px 0}
+.faq summary{font-weight:600;cursor:pointer;font-size:17px}
+.faq details p{margin:10px 0 0;color:var(--quiet)}
+.shops{background:var(--char);color:#efe9dc;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:32px;align-items:center}
+.shops p{color:#cfc7b4}
+.shops ul{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.shops li{border-left:4px solid var(--brass);padding:6px 14px;background:#2a2b27;border-radius:0 8px 8px 0}
+footer{background:#121310;color:#9c968a;font-size:14px}
+footer p{max-width:none;margin:0 0 6px}
+.note{font-size:13px;color:var(--quiet)}
+@media(max-width:860px){.hero,.ordergrid,.shops{grid-template-columns:minmax(0,1fr)}.cals{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.steps,.prodgrid,form{grid-template-columns:minmax(0,1fr)}nav .links a:not(.cta){display:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<nav>
+  <a class="logo" href="/#top" aria-label="Logs home">
+    <svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="12" fill="#c08a3e"/><circle cx="13" cy="13" r="8.5" fill="#a87632"/><circle cx="13" cy="13" r="3.6" fill="#7d5a2a"/></svg>LOGS
+  </a>
+  <div class="links">
+    <a href="/#how">How it works</a>
+    <a href="/#products">Products</a>
+    <a href="/#calibers">Calibers</a>
+    <a href="/#shops">For shops</a>
+    <a class="cta" href="/#how">How to buy</a>
+  </div>
+</nav>
+
+<section class="band orderband" id="order">
+  <div class="wrap ordergrid">
+    <div>
+      <h2>Size my insert</h2>
+      <p>Thanks for buying Logs. Add a clear photo of your receipt showing the shop name, date and the Logs item, then tell us how to cut your insert.</p>
+      <p>We check every receipt before printing, and each receipt can be used for one order.</p>
+      
+    </div>
+    <div>
+      <form id="f" name="order" method="POST" enctype="multipart/form-data" novalidate>
+        <p class="hidden"><label>Leave blank <input name="company"></label></p>
+        <div class="full">
+          <label for="receipt">Receipt photo</label>
+          <input id="receipt" name="receipt" type="file" accept="image/*">
+          <div class="hint">Shop name, date and the Logs item should be readable.</div>
+          <div class="err" id="receipt-err"></div>
+          <img id="rprev" alt="Your receipt photo" class="hidden" style="max-height:180px;border-radius:8px;margin-top:8px">
+        </div>
+        <div>
+          <label for="prod">What you bought</label>
+          <select id="prod" name="prod">
+            <option value="">Choose one</option>
+            <option>Logs Insert</option><option>Logs Kit (case + insert)</option>
+          </select>
+          <div class="err" id="prod-err"></div>
+        </div>
+        <div>
+          <label for="shop">Shop</label>
+          <select id="shop" name="shop"><option>McKinnon Lumber, Hollister CA</option></select>
+          <div class="err" id="shop-err"></div>
+        </div>
+        <div>
+          <label for="model">Case</label>
+          <select id="model" name="model">
+            <option>Pelican 1200</option>
+            <option value="custom">Other case or custom size</option>
+          </select>
+          <div class="hint">Kits always ship in a Pelican 1200.</div>
+        </div>
+        <div id="custom-wrap" class="hidden">
+          <label for="custom">Case make and model</label>
+          <input id="custom" name="custom" placeholder="e.g. Pelican 1150">
+          <div class="err" id="custom-err"></div>
+        </div>
+        <div>
+          <label for="cal">Caliber</label>
+          <select id="cal" name="cal"></select>
+          <div class="err" id="cal-err"></div>
+        </div>
+        <div id="len-wrap" class="hidden">
+          <label for="len">Shell length</label>
+          <select id="len" name="len"><option>2.75 in</option><option>3 in</option></select>
+        </div>
+        <div id="other-wrap" class="hidden">
+          <label for="other">Your caliber</label>
+          <input id="other" name="other" placeholder="e.g. .44 Magnum">
+          <div class="err" id="other-err"></div>
+        </div>
+        <div>
+          <label for="bullet">Bullet type <small>(optional)</small></label>
+          <select id="bullet" name="bullet">
+            <option value="">Not sure / standard</option>
+            <option>FMJ / round nose</option><option>Hollow point</option><option>Flat nose</option><option>Polymer tip</option>
+          </select>
+          <div class="hint">Helps us set pocket depth so rounds sit level.</div>
+        </div>
+        <div>
+          <label for="name">Full name</label>
+          <input id="name" name="name" autocomplete="name">
+          <div class="err" id="name-err"></div>
+        </div>
+        <div>
+          <label for="email">Email</label>
+          <input id="email" name="email" type="email" autocomplete="email">
+          <div class="err" id="email-err"></div>
+        </div>
+        <div>
+          <label for="phone">Phone <small>(optional)</small></label>
+          <input id="phone" name="phone" type="tel" autocomplete="tel">
+        </div>
+        <div class="full">
+          <label for="a1">Street address</label>
+          <input id="a1" name="a1" autocomplete="address-line1">
+          <div class="err" id="a1-err"></div>
+        </div>
+        <div class="full">
+          <label for="a2">Apt, suite <small>(optional)</small></label>
+          <input id="a2" name="a2" autocomplete="address-line2">
+        </div>
+        <div>
+          <label for="city">City</label>
+          <input id="city" name="city" autocomplete="address-level2">
+          <div class="err" id="city-err"></div>
+        </div>
+        <div style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:12px">
+          <div><label for="st">State</label><input id="st" name="st" maxlength="2" autocomplete="address-level1" style="text-transform:uppercase"><div class="err" id="st-err"></div></div>
+          <div><label for="zip">ZIP</label><input id="zip" name="zip" inputmode="numeric" autocomplete="postal-code"><div class="err" id="zip-err"></div></div>
+        </div>
+        <div class="full"><button class="btn solid" type="submit" style="width:100%">Submit my order</button></div>
+      </form>
+      <div id="done" class="done hidden" aria-live="polite"></div>
+    </div>
+  </div>
+</section>
+
+<footer class="band">
+  <div class="wrap">
+    <p>© Logs. Custom ammunition organizers, printed in the USA.</p>
+    <p>Pelican and 1200 are trademarks of Pelican Products, Inc. Logs inserts are designed to be compatible with Pelican cases. Logs is not affiliated with, sponsored by or endorsed by Pelican Products, Inc.</p>
+    <p>We use your name and address only to ship your order. We never sell your information.</p>
+  </div>
+</footer>
+
+<script>
+{
+const CALS=[
+ {g:'Handgun',fam:'A',items:['.380 ACP','9mm Luger']},
+ {g:'Handgun',fam:'B',items:['.40 S&W','10mm Auto','.38 Special','.357 Magnum']},
+ {g:'Handgun',fam:'C',items:['.45 ACP']},
+ {g:'Rifle',fam:'A',items:['.223 Rem / 5.56 NATO','.300 Blackout']},
+ {g:'Rifle',fam:'B',items:['7.62x39']},
+ {g:'Rifle',fam:'C',items:['.308 Win / 7.62x51','6.5 Creedmoor','.30-06']},
+ {g:'Shotgun',fam:'D',items:['12 gauge','20 gauge']}
+];
+const FAMS=[
+ {f:'A',name:'Small',r:9},{f:'B',name:'Medium',r:11},{f:'C',name:'Large',r:12},{f:'D',name:'Shotgun',r:18}
+];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+// caliber cards
+const calsEl=document.getElementById('cals');if(calsEl)calsEl.innerHTML=FAMS.map(F=>{
+  const names=CALS.filter(c=>c.fam===F.f).flatMap(c=>c.items);
+  return `<div class="cal"><svg width="44" height="44" viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="${F.r+2}" fill="#4a5236"/><circle cx="22" cy="22" r="${F.r}" fill="#c08a3e"/><circle cx="22" cy="22" r="${F.r*0.3}" fill="#8a5f26"/></svg><h3>${F.name} pocket</h3><p>${names.map(esc).join(', ')}</p></div>`;
+}).join('');
+
+// caliber select
+const cal=document.getElementById('cal');if(cal){
+const groups=['Handgun','Rifle','Shotgun'];
+cal.innerHTML='<option value="">Choose your caliber</option>'+groups.map(G=>`<optgroup label="${G}">`+CALS.filter(c=>c.g===G).flatMap(c=>c.items.map(i=>`<option data-fam="${c.fam}">${esc(i)}</option>`)).join('')+'</optgroup>').join('')+'<option value="other">Other (type it in)</option>';
+const lenW=document.getElementById('len-wrap'),othW=document.getElementById('other-wrap');
+cal.addEventListener('change',()=>{
+  const o=cal.selectedOptions[0];
+  lenW.classList.toggle('hidden',!(o&&o.dataset.fam==='D'));
+  othW.classList.toggle('hidden',cal.value!=='other');
+});
+
+const model=document.getElementById('model'),custW=document.getElementById('custom-wrap');
+model.addEventListener('change',()=>custW.classList.toggle('hidden',model.value!=='custom'));
+const prod=document.getElementById('prod');
+prod.addEventListener('change',()=>{if(prod.value.startsWith('Logs Kit')){model.value='Pelican 1200';custW.classList.add('hidden');}});
+const rIn=document.getElementById('receipt'),rPrev=document.getElementById('rprev');
+let rURL='';
+rIn.addEventListener('change',()=>{if(rURL)URL.revokeObjectURL(rURL);const fl=rIn.files[0];if(fl){rURL=URL.createObjectURL(fl);rPrev.src=rURL;rPrev.classList.remove('hidden');}else rPrev.classList.add('hidden');});
+
+// submit
+const f=document.getElementById('f'),done=document.getElementById('done');
+const val=id=>document.getElementById(id).value.trim();
+const setErr=(id,msg)=>{document.getElementById(id+'-err').textContent=msg||'';return !msg};
+f.addEventListener('submit',async e=>{
+  e.preventDefault();
+  let ok=true;
+  ok&=setErr('receipt',rIn.files.length?'':'Add a photo of your receipt.');
+  ok&=setErr('prod',val('prod')?'':'Choose what you bought.');
+  ok&=setErr('shop',val('shop')?'':'Tell us which shop.');
+  if(model.value==='custom')ok&=setErr('custom',val('custom')?'':'Tell us your case.');
+  ok&=setErr('cal',val('cal')?'':'Choose your caliber.');
+  if(val('cal')==='other')ok&=setErr('other',val('other')?'':'Tell us your caliber.');
+  ok&=setErr('name',val('name')?'':'Enter your name.');
+  ok&=setErr('email',/^\S+@\S+\.\S+$/.test(val('email'))?'':'Enter a valid email.');
+  ok&=setErr('a1',val('a1')?'':'Enter your street address.');
+  ok&=setErr('city',val('city')?'':'Enter your city.');
+  ok&=setErr('st',/^[A-Za-z]{2}$/.test(val('st'))?'':'2 letters');
+  ok&=setErr('zip',/^\d{5}(-\d{4})?$/.test(val('zip'))?'':'5-digit ZIP');
+  if(!ok){const first=f.querySelector('.err:not(:empty)');const inp=first&&first.parentElement.querySelector('input,select');inp&&inp.focus();return;}
+  const btn=f.querySelector('button[type=submit]');btn.disabled=true;btn.textContent='Sending...';
+  const fd=new FormData(f);
+  try{
+    const fl=rIn.files[0];
+    if(fl.size>2e6&&window.createImageBitmap){const bm=await createImageBitmap(fl);const k=Math.min(1,1800/Math.max(bm.width,bm.height));const cv=document.createElement('canvas');cv.width=Math.round(bm.width*k);cv.height=Math.round(bm.height*k);cv.getContext('2d').drawImage(bm,0,0,cv.width,cv.height);const bl=await new Promise(r=>cv.toBlob(r,'image/jpeg',0.85));if(bl)fd.set('receipt',bl,'receipt.jpg');}
+    const r=await fetch('/api/order',{method:'POST',body:fd});
+    if(!r.ok)throw new Error(r.status);
+  }catch(err){btn.disabled=false;btn.textContent='Submit my order';setErr('receipt','Something went wrong sending your order. Please try again, or try a smaller photo.');return;}
+  btn.disabled=false;btn.textContent='Submit my order';
+  const d=new Date();d.setDate(d.getDate()+30);
+  const by=d.toLocaleDateString(undefined,{month:'long',day:'numeric',year:'numeric'});
+  const caliber=val('cal')==='other'?val('other')+' (we\'ll confirm by email)':val('cal')+(lenW.classList.contains('hidden')?'':', '+val('len'));
+  const caseTxt=model.value==='custom'?val('custom')+' (we\'ll confirm fit by email)':'Pelican 1200';
+  const rows=[['Product',val('prod')],['Shop',val('shop')],['Receipt',rIn.files[0].name],['Case',caseTxt],['Caliber',caliber],['Bullet type',val('bullet')||'Standard'],['Ship to',`${val('name')}, ${val('a1')}${val('a2')?' '+val('a2'):''}, ${val('city')}, ${val('st').toUpperCase()} ${val('zip')}`],['Ships by',by]];
+  done.innerHTML=`<h3>Order received</h3><p>We'll check your receipt and email ${esc(val('email'))} once it's approved. You'll get tracking when it ships.</p><dl>${rows.map(r=>`<dt>${esc(r[0])}</dt><dd>${esc(r[1])}</dd>`).join('')}</dl><button class="btn ghost" type="button" id="again">Start another order</button>`;
+  f.classList.add('hidden');done.classList.remove('hidden');
+  document.getElementById('again').addEventListener('click',()=>{f.reset();rPrev.classList.add('hidden');lenW.classList.add('hidden');othW.classList.add('hidden');custW.classList.add('hidden');done.classList.add('hidden');f.classList.remove('hidden');});
+  done.scrollIntoView({block:'start'});
+});
+}
+}
+</script>
+</body>
+</html>
