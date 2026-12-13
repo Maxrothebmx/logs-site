@@ -105,6 +105,7 @@ footer p{max-width:none;margin:0 0 6px}
       <h2>Size my insert</h2>
       <p>Thanks for buying Logs. Add a clear photo of your receipt showing the shop name, date and the Logs item, then tell us how to cut your insert.</p>
       <p>We check every receipt before printing, and each receipt can be used for one order.</p>
+      <p>Every Logs insert is a standard fit for the Pelican 1200. Need a custom size? Ask at McKinnon Lumber. Custom units are handled case by case.</p>
       
     </div>
     <div>
@@ -131,19 +132,6 @@ footer p{max-width:none;margin:0 0 6px}
           <div class="err" id="shop-err"></div>
         </div>
         <div>
-          <label for="model">Case</label>
-          <select id="model" name="model">
-            <option>Pelican 1200</option>
-            <option value="custom">Other case or custom size</option>
-          </select>
-          <div class="hint">Kits always ship in a Pelican 1200.</div>
-        </div>
-        <div id="custom-wrap" class="hidden">
-          <label for="custom">Case make and model</label>
-          <input id="custom" name="custom" placeholder="e.g. Pelican 1150">
-          <div class="err" id="custom-err"></div>
-        </div>
-        <div>
           <label for="cal">Caliber</label>
           <select id="cal" name="cal"></select>
           <div class="err" id="cal-err"></div>
@@ -156,14 +144,6 @@ footer p{max-width:none;margin:0 0 6px}
           <label for="other">Your caliber</label>
           <input id="other" name="other" placeholder="e.g. .44 Magnum">
           <div class="err" id="other-err"></div>
-        </div>
-        <div>
-          <label for="bullet">Bullet type <small>(optional)</small></label>
-          <select id="bullet" name="bullet">
-            <option value="">Not sure / standard</option>
-            <option>FMJ / round nose</option><option>Hollow point</option><option>Flat nose</option><option>Polymer tip</option>
-          </select>
-          <div class="hint">Helps us set pocket depth so rounds sit level.</div>
         </div>
         <div>
           <label for="name">Full name</label>
@@ -245,10 +225,6 @@ cal.addEventListener('change',()=>{
   othW.classList.toggle('hidden',cal.value!=='other');
 });
 
-const model=document.getElementById('model'),custW=document.getElementById('custom-wrap');
-model.addEventListener('change',()=>custW.classList.toggle('hidden',model.value!=='custom'));
-const prod=document.getElementById('prod');
-prod.addEventListener('change',()=>{if(prod.value.startsWith('Logs Kit')){model.value='Pelican 1200';custW.classList.add('hidden');}});
 const rIn=document.getElementById('receipt'),rPrev=document.getElementById('rprev');
 let rURL='';
 rIn.addEventListener('change',()=>{if(rURL)URL.revokeObjectURL(rURL);const fl=rIn.files[0];if(fl){rURL=URL.createObjectURL(fl);rPrev.src=rURL;rPrev.classList.remove('hidden');}else rPrev.classList.add('hidden');});
@@ -263,7 +239,6 @@ f.addEventListener('submit',async e=>{
   ok&=setErr('receipt',rIn.files.length?'':'Add a photo of your receipt.');
   ok&=setErr('prod',val('prod')?'':'Choose what you bought.');
   ok&=setErr('shop',val('shop')?'':'Tell us which shop.');
-  if(model.value==='custom')ok&=setErr('custom',val('custom')?'':'Tell us your case.');
   ok&=setErr('cal',val('cal')?'':'Choose your caliber.');
   if(val('cal')==='other')ok&=setErr('other',val('other')?'':'Tell us your caliber.');
   ok&=setErr('name',val('name')?'':'Enter your name.');
@@ -285,11 +260,10 @@ f.addEventListener('submit',async e=>{
   const d=new Date();d.setDate(d.getDate()+30);
   const by=d.toLocaleDateString(undefined,{month:'long',day:'numeric',year:'numeric'});
   const caliber=val('cal')==='other'?val('other')+' (we\'ll confirm by email)':val('cal')+(lenW.classList.contains('hidden')?'':', '+val('len'));
-  const caseTxt=model.value==='custom'?val('custom')+' (we\'ll confirm fit by email)':'Pelican 1200';
-  const rows=[['Product',val('prod')],['Shop',val('shop')],['Receipt',rIn.files[0].name],['Case',caseTxt],['Caliber',caliber],['Bullet type',val('bullet')||'Standard'],['Ship to',`${val('name')}, ${val('a1')}${val('a2')?' '+val('a2'):''}, ${val('city')}, ${val('st').toUpperCase()} ${val('zip')}`],['Ships by',by]];
+  const rows=[['Product',val('prod')],['Shop',val('shop')],['Receipt',rIn.files[0].name],['Case','Pelican 1200 (standard fit)'],['Caliber',caliber],['Ship to',`${val('name')}, ${val('a1')}${val('a2')?' '+val('a2'):''}, ${val('city')}, ${val('st').toUpperCase()} ${val('zip')}`],['Ships by',by]];
   done.innerHTML=`<h3>Order received</h3><p>We'll check your receipt and email ${esc(val('email'))} once it's approved. You'll get tracking when it ships.</p><dl>${rows.map(r=>`<dt>${esc(r[0])}</dt><dd>${esc(r[1])}</dd>`).join('')}</dl><button class="btn ghost" type="button" id="again">Start another order</button>`;
   f.classList.add('hidden');done.classList.remove('hidden');
-  document.getElementById('again').addEventListener('click',()=>{f.reset();rPrev.classList.add('hidden');lenW.classList.add('hidden');othW.classList.add('hidden');custW.classList.add('hidden');done.classList.add('hidden');f.classList.remove('hidden');});
+  document.getElementById('again').addEventListener('click',()=>{f.reset();rPrev.classList.add('hidden');lenW.classList.add('hidden');othW.classList.add('hidden');done.classList.add('hidden');f.classList.remove('hidden');});
   done.scrollIntoView({block:'start'});
 });
 }

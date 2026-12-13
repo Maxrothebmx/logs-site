@@ -33,8 +33,8 @@ const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '
 const clip = (s, n = 200) => String(s ?? '').trim().slice(0, n);
 
 const FIELDS = [
-  ['prod', 'Product'], ['shop', 'Shop'], ['model', 'Case'], ['custom', 'Custom case'],
-  ['cal', 'Caliber'], ['other', 'Other caliber'], ['len', 'Shell length'], ['bullet', 'Bullet type'],
+  ['prod', 'Product'], ['shop', 'Shop'],
+  ['cal', 'Caliber'], ['other', 'Other caliber'], ['len', 'Shell length'],
   ['name', 'Name'], ['email', 'Email'], ['phone', 'Phone'],
   ['a1', 'Address'], ['a2', 'Address 2'], ['city', 'City'], ['st', 'State'], ['zip', 'ZIP'],
 ];
@@ -61,7 +61,7 @@ app.post('/api/order', (req, res) => {
       .map(([k, label]) => `<tr><td style="padding:4px 12px 4px 0;color:#666">${label}</td><td style="padding:4px 0"><b>${esc(clip(b[k]))}</b></td></tr>`)
       .join('');
     const html = `<h2 style="font-family:sans-serif">New Logs order ${orderId}</h2>
-<p style="font-family:sans-serif">Ship by ${shipBy}. Receipt photo is attached; check it before printing.</p>
+<p style="font-family:sans-serif">Ship by ${shipBy}. Case: Pelican 1200 (standard fit). Receipt photo is attached; check it before printing.</p>
 <table style="font-family:sans-serif;font-size:14px">${rows}</table>`;
     const ext = (req.file.mimetype.split('/')[1] || 'jpg').replace('jpeg', 'jpg');
 

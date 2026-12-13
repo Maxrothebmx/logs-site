@@ -101,7 +101,7 @@ footer p{max-width:none;margin:0 0 6px}
 <header class="band hero" id="top">
   <div>
     <h1>Every round in its place</h1>
-    <p>Custom 3D-printed organizers that hold each round upright in its own pocket, designed to fit Pelican&trade; 1200 cases and made to order for other sizes. Count at a glance, nothing rattles, nothing rolls.</p>
+    <p>Custom 3D-printed organizers that hold each round upright in its own pocket, designed as a standard fit for the Pelican&trade; 1200 case. Count at a glance, nothing rattles, nothing rolls.</p>
     <p>Find Logs on the counter at <a href="https://mckinnonlumber.com/">McKinnon Lumber</a> in Hollister, California. Pay at the register, then scan the Logs QR code to size yours.</p>
     <div class="btns">
       <a class="btn solid" href="#how">How to buy</a>
@@ -142,8 +142,8 @@ footer p{max-width:none;margin:0 0 6px}
       <div class="prod">
         <h3>Logs Insert</h3>
         <div class="price" id="price-i">Price at your local shop</div>
-        <p>A custom organizer for a case you already own. Designed to fit the Pelican 1200; other sizes made to order.</p>
-        <ul><li>Sized to your case model</li><li>One pocket per round, cut for your caliber</li><li>Black or grey, printed in heat-resistant PETG</li></ul>
+        <p>A custom organizer for a case you already own. A standard fit for the Pelican 1200.</p>
+        <ul><li>Standard fit for the Pelican 1200</li><li>One pocket per round, cut for your caliber</li><li>Black or grey, printed in heat-resistant PETG</li></ul>
       </div>
       <div class="prod">
         <h3>Logs Kit</h3>
@@ -171,7 +171,7 @@ footer p{max-width:none;margin:0 0 6px}
     <details><summary>My caliber isn't listed.</summary><p>Choose "Other" and type it in. We'll email you to confirm dimensions before we print.</p></details>
     <details><summary>Will it hold up in a hot truck?</summary><p>Inserts are printed in PETG, which holds its shape at temperatures that soften cheaper PLA prints.</p></details>
     <details><summary>Is Logs made by Pelican?</summary><p>No. Logs is an independent business. Our inserts are designed to be compatible with Pelican cases, and Logs is not affiliated with, sponsored by or endorsed by Pelican Products, Inc. Kits include a genuine Pelican case bought from an authorized dealer.</p></details>
-    <details><summary>Can you make one for a different case?</summary><p>Yes. Choose "Other case or custom size" on the order form and we'll confirm the fit with you before printing.</p></details>
+    <details><summary>Can you make one for a different case?</summary><p>Every Logs insert is a standard fit for the Pelican 1200. Custom units can be made on request: ask at McKinnon Lumber, and we'll work it out case by case.</p></details>
   </div>
 </section>
 
@@ -229,10 +229,6 @@ cal.addEventListener('change',()=>{
   othW.classList.toggle('hidden',cal.value!=='other');
 });
 
-const model=document.getElementById('model'),custW=document.getElementById('custom-wrap');
-model.addEventListener('change',()=>custW.classList.toggle('hidden',model.value!=='custom'));
-const prod=document.getElementById('prod');
-prod.addEventListener('change',()=>{if(prod.value.startsWith('Logs Kit')){model.value='Pelican 1200';custW.classList.add('hidden');}});
 const rIn=document.getElementById('receipt'),rPrev=document.getElementById('rprev');
 let rURL='';
 rIn.addEventListener('change',()=>{if(rURL)URL.revokeObjectURL(rURL);const fl=rIn.files[0];if(fl){rURL=URL.createObjectURL(fl);rPrev.src=rURL;rPrev.classList.remove('hidden');}else rPrev.classList.add('hidden');});
@@ -247,7 +243,6 @@ f.addEventListener('submit',async e=>{
   ok&=setErr('receipt',rIn.files.length?'':'Add a photo of your receipt.');
   ok&=setErr('prod',val('prod')?'':'Choose what you bought.');
   ok&=setErr('shop',val('shop')?'':'Tell us which shop.');
-  if(model.value==='custom')ok&=setErr('custom',val('custom')?'':'Tell us your case.');
   ok&=setErr('cal',val('cal')?'':'Choose your caliber.');
   if(val('cal')==='other')ok&=setErr('other',val('other')?'':'Tell us your caliber.');
   ok&=setErr('name',val('name')?'':'Enter your name.');
@@ -269,11 +264,10 @@ f.addEventListener('submit',async e=>{
   const d=new Date();d.setDate(d.getDate()+30);
   const by=d.toLocaleDateString(undefined,{month:'long',day:'numeric',year:'numeric'});
   const caliber=val('cal')==='other'?val('other')+' (we\'ll confirm by email)':val('cal')+(lenW.classList.contains('hidden')?'':', '+val('len'));
-  const caseTxt=model.value==='custom'?val('custom')+' (we\'ll confirm fit by email)':'Pelican 1200';
-  const rows=[['Product',val('prod')],['Shop',val('shop')],['Receipt',rIn.files[0].name],['Case',caseTxt],['Caliber',caliber],['Bullet type',val('bullet')||'Standard'],['Ship to',`${val('name')}, ${val('a1')}${val('a2')?' '+val('a2'):''}, ${val('city')}, ${val('st').toUpperCase()} ${val('zip')}`],['Ships by',by]];
+  const rows=[['Product',val('prod')],['Shop',val('shop')],['Receipt',rIn.files[0].name],['Case','Pelican 1200 (standard fit)'],['Caliber',caliber],['Ship to',`${val('name')}, ${val('a1')}${val('a2')?' '+val('a2'):''}, ${val('city')}, ${val('st').toUpperCase()} ${val('zip')}`],['Ships by',by]];
   done.innerHTML=`<h3>Order received</h3><p>We'll check your receipt and email ${esc(val('email'))} once it's approved. You'll get tracking when it ships.</p><dl>${rows.map(r=>`<dt>${esc(r[0])}</dt><dd>${esc(r[1])}</dd>`).join('')}</dl><button class="btn ghost" type="button" id="again">Start another order</button>`;
   f.classList.add('hidden');done.classList.remove('hidden');
-  document.getElementById('again').addEventListener('click',()=>{f.reset();rPrev.classList.add('hidden');lenW.classList.add('hidden');othW.classList.add('hidden');custW.classList.add('hidden');done.classList.add('hidden');f.classList.remove('hidden');});
+  document.getElementById('again').addEventListener('click',()=>{f.reset();rPrev.classList.add('hidden');lenW.classList.add('hidden');othW.classList.add('hidden');done.classList.add('hidden');f.classList.remove('hidden');});
   done.scrollIntoView({block:'start'});
 });
 }
